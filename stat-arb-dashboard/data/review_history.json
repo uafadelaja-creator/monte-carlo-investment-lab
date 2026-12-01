@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "kind": "PAIR_LAB_EXPLORATORY_DATED_REVIEWS",
-  "updated_at_utc": "2026-11-27T05:12:43.136659+00:00",
-  "data_through": "2026-11-25",
+  "updated_at_utc": "2026-12-01T11:58:15.097072+00:00",
+  "data_through": "2026-11-30",
   "reviews_per_day": 2,
-  "total_reviews": 22,
-  "unique_pairs_reviewed": 22,
-  "review_dates": 11,
+  "total_reviews": 24,
+  "unique_pairs_reviewed": 24,
+  "review_dates": 12,
   "records": [
     {
       "id": "2026-11-17:AVGO/ON",
@@ -4615,6 +4615,390 @@
             "net_return_pct": 1.575858
           }
         ],
+        "limitations": "Selected on current data, non-overlapping examples only, simplified closes and costs; excludes real slippage, spreads, dividends, borrow recall, margin and market impact. Not an independent forward backtest."
+      },
+      "source": "Yahoo Finance via yfinance auto-adjusted closes; exploratory, unverified execution",
+      "risk_note": "This dated review is exploratory, not a recommendation. No independent forward P/L or executable arbitrage has been established.",
+      "provenance_status": "checkpoint_available_subject_to_audit"
+    },
+    {
+      "id": "2026-12-01:AVGO/QCOM",
+      "review_date": "2026-12-01",
+      "data_through": "2026-11-30",
+      "input_provenance": {
+        "path": "stat-arb-dashboard/data/source-snapshots/2026-11-30-0b2654ebe2d9fcf6.csv.gz",
+        "sha256_uncompressed_csv": "0b2654ebe2d9fcf6996be9f337221cd4f8d32b99c8a38d90fdd42a2054a243ff",
+        "market_date": "2026-11-30",
+        "ticker_count": 75,
+        "calendar_rows": 500,
+        "timestamp_utc": "2026-12-01T11:58:15.097072+00:00",
+        "provider": "Yahoo Finance via yfinance auto_adjust=True; third-party data not independently certified",
+        "method": "Normalized price input downloaded once for scanning and deep reviews; CSV gzip checksum uses uncompressed UTF-8"
+      },
+      "pair": "AVGO/QCOM",
+      "a": "AVGO",
+      "b": "QCOM",
+      "industry": "Semiconductors",
+      "classification": "not_qualified",
+      "verdict": "Does not pass the research screening gates. No trade is justified from this model.",
+      "relative_value_explanation": "The modeled spread is inside the usual \u00b12 standard-deviation observation band; no fresh divergence threshold is met.",
+      "metrics": {
+        "correlation_90d": 0.51271,
+        "z_score_60d": -0.7901,
+        "engle_granger_p": 0.08243393,
+        "universe_fdr_q": 1.0,
+        "hedge_beta_log_price": 0.3518,
+        "beta_drift_pct": 25.5,
+        "half_life_sessions_estimate": 12.55715,
+        "half_window_eg_p": [
+          0.520624,
+          0.526048
+        ]
+      },
+      "gates": {
+        "cointegration": false,
+        "correlation": false,
+        "deviation": false,
+        "fdr": false,
+        "beta_stable": true
+      },
+      "z_history": [
+        {
+          "date": "2026-10-15",
+          "z": -1.140128
+        },
+        {
+          "date": "2026-10-16",
+          "z": -1.52288
+        },
+        {
+          "date": "2026-10-19",
+          "z": -1.283056
+        },
+        {
+          "date": "2026-10-20",
+          "z": -1.303071
+        },
+        {
+          "date": "2026-10-21",
+          "z": -1.19007
+        },
+        {
+          "date": "2026-10-22",
+          "z": -1.557004
+        },
+        {
+          "date": "2026-10-23",
+          "z": -1.629414
+        },
+        {
+          "date": "2026-10-26",
+          "z": -1.384758
+        },
+        {
+          "date": "2026-10-27",
+          "z": -0.982393
+        },
+        {
+          "date": "2026-10-28",
+          "z": -0.597054
+        },
+        {
+          "date": "2026-10-29",
+          "z": -0.871236
+        },
+        {
+          "date": "2026-10-30",
+          "z": -1.044876
+        },
+        {
+          "date": "2026-11-02",
+          "z": -1.110683
+        },
+        {
+          "date": "2026-11-03",
+          "z": -0.746793
+        },
+        {
+          "date": "2026-11-04",
+          "z": -1.306996
+        },
+        {
+          "date": "2026-11-05",
+          "z": -2.488181
+        },
+        {
+          "date": "2026-11-06",
+          "z": -2.633751
+        },
+        {
+          "date": "2026-11-09",
+          "z": -1.426079
+        },
+        {
+          "date": "2026-11-10",
+          "z": -0.824362
+        },
+        {
+          "date": "2026-11-11",
+          "z": -0.223295
+        },
+        {
+          "date": "2026-11-12",
+          "z": 0.780846
+        },
+        {
+          "date": "2026-11-13",
+          "z": 0.063888
+        },
+        {
+          "date": "2026-11-16",
+          "z": -0.514567
+        },
+        {
+          "date": "2026-11-17",
+          "z": 0.056235
+        },
+        {
+          "date": "2026-11-18",
+          "z": 1.073356
+        },
+        {
+          "date": "2026-11-19",
+          "z": 0.566762
+        },
+        {
+          "date": "2026-11-20",
+          "z": -1.458321
+        },
+        {
+          "date": "2026-11-23",
+          "z": -1.515542
+        },
+        {
+          "date": "2026-11-24",
+          "z": -2.277798
+        },
+        {
+          "date": "2026-11-25",
+          "z": -2.344043
+        },
+        {
+          "date": "2026-11-27",
+          "z": -1.928841
+        },
+        {
+          "date": "2026-11-30",
+          "z": -0.790053
+        }
+      ],
+      "retrospective_replay": {
+        "label": "RETROSPECTIVE EXAMPLES ONLY - current pair selection uses later data",
+        "sessions_examined": 150,
+        "events": 0,
+        "hold_sessions": 5,
+        "entry": "next session closing price after close-based signal",
+        "exit": "closing price five sessions after entry",
+        "entry_z": 2,
+        "cost_assumption_bps_per_leg_per_side": 10,
+        "borrow_apr_assumption_pct": 3.0,
+        "equal_dollar_legs": true,
+        "cumulative_net_return_pct": null,
+        "max_drawdown_pct": null,
+        "win_rate_pct": null,
+        "examples": [],
+        "limitations": "Selected on current data, non-overlapping examples only, simplified closes and costs; excludes real slippage, spreads, dividends, borrow recall, margin and market impact. Not an independent forward backtest."
+      },
+      "source": "Yahoo Finance via yfinance auto-adjusted closes; exploratory, unverified execution",
+      "risk_note": "This dated review is exploratory, not a recommendation. No independent forward P/L or executable arbitrage has been established.",
+      "provenance_status": "checkpoint_available_subject_to_audit"
+    },
+    {
+      "id": "2026-12-01:JPM/USB",
+      "review_date": "2026-12-01",
+      "data_through": "2026-11-30",
+      "input_provenance": {
+        "path": "stat-arb-dashboard/data/source-snapshots/2026-11-30-0b2654ebe2d9fcf6.csv.gz",
+        "sha256_uncompressed_csv": "0b2654ebe2d9fcf6996be9f337221cd4f8d32b99c8a38d90fdd42a2054a243ff",
+        "market_date": "2026-11-30",
+        "ticker_count": 75,
+        "calendar_rows": 500,
+        "timestamp_utc": "2026-12-01T11:58:15.097072+00:00",
+        "provider": "Yahoo Finance via yfinance auto_adjust=True; third-party data not independently certified",
+        "method": "Normalized price input downloaded once for scanning and deep reviews; CSV gzip checksum uses uncompressed UTF-8"
+      },
+      "pair": "JPM/USB",
+      "a": "JPM",
+      "b": "USB",
+      "industry": "Banks",
+      "classification": "not_qualified",
+      "verdict": "Does not pass the research screening gates. No trade is justified from this model.",
+      "relative_value_explanation": "The modeled spread is inside the usual \u00b12 standard-deviation observation band; no fresh divergence threshold is met.",
+      "metrics": {
+        "correlation_90d": 0.70838,
+        "z_score_60d": -1.9864,
+        "engle_granger_p": 0.05408734,
+        "universe_fdr_q": 1.0,
+        "hedge_beta_log_price": 0.79622,
+        "beta_drift_pct": 156.4,
+        "half_life_sessions_estimate": 10.422082,
+        "half_window_eg_p": [
+          0.414491,
+          0.396549
+        ]
+      },
+      "gates": {
+        "cointegration": false,
+        "correlation": false,
+        "deviation": false,
+        "fdr": false,
+        "beta_stable": false
+      },
+      "z_history": [
+        {
+          "date": "2026-10-15",
+          "z": -0.240273
+        },
+        {
+          "date": "2026-10-16",
+          "z": -0.301924
+        },
+        {
+          "date": "2026-10-19",
+          "z": -1.236193
+        },
+        {
+          "date": "2026-10-20",
+          "z": -1.844867
+        },
+        {
+          "date": "2026-10-21",
+          "z": -1.750909
+        },
+        {
+          "date": "2026-10-22",
+          "z": -2.161642
+        },
+        {
+          "date": "2026-10-23",
+          "z": -3.148059
+        },
+        {
+          "date": "2026-10-26",
+          "z": -2.369159
+        },
+        {
+          "date": "2026-10-27",
+          "z": -1.851886
+        },
+        {
+          "date": "2026-10-28",
+          "z": -0.868209
+        },
+        {
+          "date": "2026-10-29",
+          "z": -0.652115
+        },
+        {
+          "date": "2026-10-30",
+          "z": -1.25455
+        },
+        {
+          "date": "2026-11-02",
+          "z": -1.21074
+        },
+        {
+          "date": "2026-11-03",
+          "z": -1.325565
+        },
+        {
+          "date": "2026-11-04",
+          "z": 1.062166
+        },
+        {
+          "date": "2026-11-05",
+          "z": -1.340577
+        },
+        {
+          "date": "2026-11-06",
+          "z": -1.731885
+        },
+        {
+          "date": "2026-11-09",
+          "z": -1.150619
+        },
+        {
+          "date": "2026-11-10",
+          "z": -0.977712
+        },
+        {
+          "date": "2026-11-11",
+          "z": -0.626479
+        },
+        {
+          "date": "2026-11-12",
+          "z": -0.554737
+        },
+        {
+          "date": "2026-11-13",
+          "z": -0.234436
+        },
+        {
+          "date": "2026-11-16",
+          "z": -1.610964
+        },
+        {
+          "date": "2026-11-17",
+          "z": -2.344908
+        },
+        {
+          "date": "2026-11-18",
+          "z": -2.729846
+        },
+        {
+          "date": "2026-11-19",
+          "z": -2.453483
+        },
+        {
+          "date": "2026-11-20",
+          "z": -3.295484
+        },
+        {
+          "date": "2026-11-23",
+          "z": -2.853503
+        },
+        {
+          "date": "2026-11-24",
+          "z": -3.074154
+        },
+        {
+          "date": "2026-11-25",
+          "z": -3.260803
+        },
+        {
+          "date": "2026-11-27",
+          "z": -2.4637
+        },
+        {
+          "date": "2026-11-30",
+          "z": -1.986362
+        }
+      ],
+      "retrospective_replay": {
+        "label": "RETROSPECTIVE EXAMPLES ONLY - current pair selection uses later data",
+        "sessions_examined": 150,
+        "events": 0,
+        "hold_sessions": 5,
+        "entry": "next session closing price after close-based signal",
+        "exit": "closing price five sessions after entry",
+        "entry_z": 2,
+        "cost_assumption_bps_per_leg_per_side": 10,
+        "borrow_apr_assumption_pct": 3.0,
+        "equal_dollar_legs": true,
+        "cumulative_net_return_pct": null,
+        "max_drawdown_pct": null,
+        "win_rate_pct": null,
+        "examples": [],
         "limitations": "Selected on current data, non-overlapping examples only, simplified closes and costs; excludes real slippage, spreads, dividends, borrow recall, margin and market impact. Not an independent forward backtest."
       },
       "source": "Yahoo Finance via yfinance auto-adjusted closes; exploratory, unverified execution",
