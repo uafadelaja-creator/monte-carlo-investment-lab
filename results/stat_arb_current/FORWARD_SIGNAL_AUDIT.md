@@ -8,11 +8,19 @@ historical signals as if they had been observed in real time.
 
 | Pair | Signal date | Event | State | Z-score | Coint. p | Execution audit |
 |---|---|---|---|---:|---:|---|
-| KO/PEP | 2026-11-20 | FLAT | flat | n/a | n/a | not_applicable |
-| V/MA | 2026-11-20 | FLAT | flat | -1.18 | 0.652 | not_applicable |
-| XOM/CVX | 2026-11-20 | FLAT | flat | -1.95 | 0.011 | not_applicable |
+| KO/PEP | 2026-12-04 | FLAT | flat | n/a | n/a | not_applicable |
+| V/MA | 2026-12-04 | FLAT | flat | -0.98 | 0.652 | not_applicable |
+| XOM/CVX | 2026-12-04 | HOLD | long_first_short_second | -2.27 | 0.011 | not_applicable |
 
-Resolved prospective entries: **0**.
+Resolved prospective entries: **1**.
+
+## Next-session reference audit
+
+These are recorded daily-bar references, not asserted executable fills.
+
+| Pair | Signal date | Reference date | Adjusted A / B | Raw close A / B | Status |
+|---|---|---|---:|---:|---|
+| XOM/CVX | 2026-11-27 | 2026-11-30 | 161.5000 / 211.9900 | 161.5000 / 211.9900 | resolved_next_session_close_audit |
 
 ## Interpretation limits
 

@@ -22,6 +22,23 @@
 
 # Changelog
 
+## v0.11 · 6 December 2026
+
+- Extended the unchanged frozen-pair holdout through 4 December; XOM/CVX added
+  two historical entries since v0.10 and deteriorated from −2.29% to −2.83% net.
+- Preserved the 27 November forward observation and resolved its 30 November
+  daily-bar reference exactly once without asserting an executable fill.
+- Added a human-readable resolution table with adjusted and raw close references,
+  while retaining explicit spread, borrow, and fill limitations.
+- Added continuous chained-fixture coverage for entry → resolution → exit or
+  reversal, including idempotent reruns and event-specific resolution counts.
+- Re-audited the PAIR//LAB snapshot through 4 December: 227 pairs enumerated,
+  163 cointegration tests, 30 archived deep reviews, and zero qualified candidates.
+- Reproduced six aggregate/bootstrap outputs byte-for-byte in a second 50,000-path
+  run; 44 Python tests and all dashboard/site smoke audits pass.
+- Preserved the assumption-driven simulator and contribution-aware historical ETF
+  dashboard unchanged and separate from both empirical research layers.
+
 ## v0.10 · 22 November 2026
 
 - Extended the unchanged frozen-pair holdout through 20 November; five new
