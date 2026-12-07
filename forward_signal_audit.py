@@ -353,6 +353,25 @@ def render_report(ledger: pd.DataFrame, protocol: dict, protocol_sha: str) -> st
     lines += [
         "",
         f"Resolved prospective entries: **{len(resolutions)}**.",
+    ]
+    if not resolutions.empty:
+        lines += [
+            "",
+            "## Next-session reference audit",
+            "",
+            "These are recorded daily-bar references, not asserted executable fills.",
+            "",
+            "| Pair | Signal date | Reference date | Adjusted A / B | Raw close A / B | Status |",
+            "|---|---|---|---:|---:|---|",
+        ]
+        for _, row in resolutions.sort_values("sequence").iterrows():
+            lines.append(
+                f"| {row['pair']} | {row['signal_date']} | {row['execution_date']} | "
+                f"{float(row['adjusted_price_a']):.4f} / {float(row['adjusted_price_b']):.4f} | "
+                f"{float(row['raw_close_a']):.4f} / {float(row['raw_close_b']):.4f} | "
+                f"{row['execution_status']} |"
+            )
+    lines += [
         "",
         "## Interpretation limits",
         "",

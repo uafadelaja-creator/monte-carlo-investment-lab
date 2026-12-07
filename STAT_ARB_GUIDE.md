@@ -1,4 +1,4 @@
-# Historical data + statistical-arbitrage research (v0.10)
+# Historical data + statistical-arbitrage research (v0.11)
 
 This empirical module is separate from the original assumption-driven `simulate.py`.
 It tests predeclared pairs and does not generate live trade alerts or assert alpha.
@@ -236,6 +236,26 @@ Forward-audit tests now cover event policy directly: EXIT observations never
 create next-session resolutions, while REVERSAL observations resolve exactly once
 and remain idempotent. The full suite contains 43 passing tests.
 
+## Sequential update, 6 December 2026
+
+The unchanged protocol now uses 2,999 completed-session rows through 4 December.
+V/MA still has two entries and −0.005% net; KO/PEP remains inactive; XOM/CVX now
+has three entries and −2.83% net, with a −3.27% maximum drawdown. The 36-month
+moving-block loss frequencies are 44.94% (Monte Carlo 95% interval
+44.50%–45.38%) for V/MA and 84.74% (84.42%–85.05%) for XOM/CVX.
+
+The forward-only XOM/CVX ENTRY frozen from 27 November has one later-session
+reference dated 30 November: adjusted and raw closes of 161.5000 for XOM and
+211.9900 for CVX. This is daily-bar audit context, not an executable fill. On
+4 December the paper state remained HOLD at Z = −2.27 and p = 0.011. The chained
+ledger has 19 records, one resolution, and validates successfully.
+
+The broader discovery snapshot through 4 December enumerated 227 pairs, tested
+163 for cointegration, archived 30 unique deep reviews, and produced zero nominal
+combined-gate or FDR-qualified candidates. Its independent saved-input audit
+passes. A continuous synthetic fixture now covers entry → resolution → exit or
+reversal in one chain, and the full suite contains 44 passing tests.
+
 ## Roadmap
 
 1. Continue both frozen ledgers without treating weekly runs as independent tests.
@@ -245,8 +265,8 @@ and remain idempotent. The full suite contains 43 passing tests.
    available.
 4. Accumulate enough prospective events before evaluating execution slippage or
    considering any real-money use.
-5. Add a multi-session state-transition fixture covering entry → resolution →
-   exit or reversal inside one continuous hash chain.
+5. Add a versioned prospective outcome ledger that separates reference-price
+   movement from later execution-cost scenarios without revising the event chain.
 6. Continue forward-only daily discovery records until qualified candidates exist;
    only then define and freeze an outcome evaluation before observing returns.
 

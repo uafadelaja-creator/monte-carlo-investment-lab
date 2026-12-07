@@ -5,13 +5,13 @@
     "KO",
     "PEP"
   ],
-  "market_data": "data/stat_arb_2026-11-22/adjusted_close.csv",
+  "market_data": "data/stat_arb_2026-12-06/adjusted_close.csv",
   "download_manifest": {
     "provider": "Yahoo Finance through yfinance (unofficial; exploratory research only)",
     "source_url": "https://ranaroussi.github.io/yfinance/",
-    "downloaded_utc": "2026-11-23T00:11:01.939921+00:00",
+    "downloaded_utc": "2026-12-07T00:51:18.303525+00:00",
     "requested_start": "2015-01-01",
-    "requested_end_exclusive": "2026-11-23",
+    "requested_end_exclusive": "2026-12-07",
     "tickers": [
       "V",
       "MA",
@@ -26,9 +26,9 @@
     ],
     "model_input": "adjusted_close.csv",
     "price_basis": "Adjusted Close approximates total return after vendor corporate-action adjustments; it is not a historical executable fill price. raw_close.csv is audit context only.",
-    "rows": 2990,
+    "rows": 2999,
     "earliest_date": "2015-01-02",
-    "latest_date": "2026-11-20",
+    "latest_date": "2026-12-04",
     "missing_per_ticker": {
       "V": 0,
       "MA": 0,
@@ -42,12 +42,12 @@
       "XLE": 0
     },
     "file_sha256": {
-      "adjusted_close.csv": "afdac5901ce349c56f4ba65bcb8b827bddcea294c10adbea871f9282366727a3",
-      "raw_close.csv": "775c8934849b3a78b27606057ce3a32ad212e64679288f8806ac7391222cd431",
-      "raw_open.csv": "4aa9bc1999425f463a5746d0426614512d42b0aa2fc4bf1ce1064e13db787524",
-      "raw_high.csv": "512bea18100a89dfc4d724a1728873b81e32216a42096a315ec7490ca365f00f",
-      "raw_low.csv": "cbdd02782157a7785954da52e01705344ad62eb3fe0d0bba1e663f6d643b38d5",
-      "volume.csv": "11519aeb2faa297c798a028e9e296daaef32477a6ff1c2126a2a76a315fb1157"
+      "adjusted_close.csv": "a6582cab986e9ef55f646bbb745433bd247b9f9bc747ac2e61ad0bce4d200038",
+      "raw_close.csv": "f53678e5e04da49a81d8554f7e625431d8a67e1eff438a5959af09fff1d4745b",
+      "raw_open.csv": "c913c08b393ffb11d50aa77a2cc756207080044b41184e78f5886933b46b2a16",
+      "raw_high.csv": "540b6db663b332b44b4476921d98b629034b2b9bcc387f30c3b3d0a078466d6e",
+      "raw_low.csv": "4e0510549a539d69e511b1db13cc1397f856e39804133cfed5bd550c6705e579",
+      "volume.csv": "aae8ee79497617a59d44b0623baa58147ea8027bb7b72d29dddc4dfc34ac9842"
     },
     "warnings": [],
     "limitations": [
@@ -61,7 +61,7 @@
     ]
   },
   "test_start": "2023-01-03",
-  "last_test_session": "2026-11-20",
+  "last_test_session": "2026-12-04",
   "settings": {
     "formation_days": 252,
     "z_lookback": 60,
@@ -76,7 +76,7 @@
     "price_basis": "vendor-adjusted close; total-return approximation, not executable quote"
   },
   "strategy_net": {
-    "n_sessions": 976,
+    "n_sessions": 985,
     "cumulative_return": 0.0,
     "cagr": 0.0,
     "annualized_volatility": 0.0,
@@ -92,34 +92,34 @@
   },
   "benchmarks": {
     "SPY": {
-      "n_sessions": 976,
-      "cumulative_return": 0.8910946008535132,
-      "cagr": 0.17881717594616298,
-      "annualized_volatility": 0.1520392022659617,
-      "max_drawdown": -0.18755242410696293,
-      "sharpe_rf_0": 1.158057388487699,
-      "sortino_rf_0": 1.5512887679161107,
-      "profitable_day_fraction": 0.5563524590163934
+      "n_sessions": 985,
+      "cumulative_return": 0.9960106101503463,
+      "cagr": 0.19341895390903785,
+      "annualized_volatility": 0.15366975062205743,
+      "max_drawdown": -0.18755220835436504,
+      "sharpe_rf_0": 1.2275073033209887,
+      "sortino_rf_0": 1.6647965997099137,
+      "profitable_day_fraction": 0.5563451776649746
     },
     "XLP": {
-      "n_sessions": 976,
-      "cumulative_return": 0.3409210993571725,
-      "cagr": 0.07868613081352427,
-      "annualized_volatility": 0.12978258890085378,
-      "max_drawdown": -0.13365496485278594,
-      "sharpe_rf_0": 0.6484846423831655,
-      "sortino_rf_0": 1.0550582622184739,
-      "profitable_day_fraction": 0.5102459016393442
+      "n_sessions": 985,
+      "cumulative_return": 0.3729394551913503,
+      "cagr": 0.0844671349884456,
+      "annualized_volatility": 0.1300468018924523,
+      "max_drawdown": -0.13365491071878544,
+      "sharpe_rf_0": 0.6885447008544121,
+      "sortino_rf_0": 1.1202601949091,
+      "profitable_day_fraction": 0.5116751269035533
     }
   },
   "risk_adjusted_comparisons": {
     "SPY": {
-      "information_ratio_rf_0": -1.1580573884876988,
+      "information_ratio_rf_0": -1.2275073033209887,
       "volatility_ratio_strategy_to_benchmark": 0.0,
       "note": "Descriptive risk adjustment only; neither series is leverage-matched."
     },
     "XLP": {
-      "information_ratio_rf_0": -0.6484846423831655,
+      "information_ratio_rf_0": -0.6885447008544121,
       "volatility_ratio_strategy_to_benchmark": 0.0,
       "note": "Descriptive risk adjustment only; neither series is leverage-matched."
     }

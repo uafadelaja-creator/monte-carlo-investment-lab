@@ -23,7 +23,7 @@ live in `assets/`. All displayed metrics, normalized historical chart series,
 and simulated percentile curves come from `results/historical_dashboard_data.json`.
 
 
-## Current research release: v0.10 · 22 November 2026
+## Current research release: v0.11 · 6 December 2026
 
 The repository now keeps four layers deliberately separate:
 
@@ -38,7 +38,7 @@ The repository now keeps four layers deliberately separate:
    universe and archives two rotating deep reviews per run. It is exploratory
    hypothesis generation, not a source of retrospective changes to layer 3.
 
-Version 0.10 preserves the third layer's frozen protocol, continues sequential
+Version 0.11 preserves the third layer's frozen protocol, continues sequential
 monitoring and the prospective audit, and hardens reproducibility:
 
 - Fixed hypotheses: V/MA, KO/PEP, and XOM/CVX; no winner is selected ex post.
@@ -63,34 +63,37 @@ monitoring and the prospective audit, and hardens reproducibility:
   borrow inventory remain explicitly unobserved.
 - An end-to-end synthetic lifecycle test proving that a frozen entry resolves on
   the next completed session exactly once, including across repeated runs.
-- Forward-audit tests now verify event policy explicitly: an EXIT does not create
-  a next-session execution resolution, while a REVERSAL resolves exactly once.
-- The separate PAIR//LAB discovery run through 20 November enumerated 227 pairs,
-  tested 164 for cointegration, and produced zero FDR-qualified candidates. Its
+- Forward-audit tests now exercise a continuous entry → resolution → exit or
+  reversal sequence within one hash chain, including rerun idempotency.
+- Resolved forward events now appear in a dated reference-price table that is
+  explicitly labeled as daily-bar context rather than an executable fill.
+- The separate PAIR//LAB discovery run through 4 December enumerated 227 pairs,
+  tested 163 for cointegration, and produced zero FDR-qualified candidates. Its
   independent input/model audit passes and does not alter the frozen protocol.
 
 ### Current fixed holdout result
 
-The frozen protocol was refreshed on 2,990 adjusted daily observations through
-20 November 2026, with a 3 January 2023 holdout start. It still produced only three
-entries across all pairs: V/MA netted −0.005%, KO/PEP stayed flat, and XOM/CVX
-netted −2.29%. Exposure ranged from 0% to 2.1% of sessions.
+The frozen protocol was refreshed on 2,999 adjusted daily observations through
+4 December 2026, with a 3 January 2023 holdout start. It produced five entries
+across all pairs: V/MA netted −0.005%, KO/PEP stayed flat, and XOM/CVX netted
+−2.83% after two additional historical entries. Exposure ranged from 0% to 2.7%.
 
-Across 50,000 moving-block paths, the 36-month loss frequency was 45.01% for
-V/MA (finite-path 95% interval 44.58%–45.45%) and 79.43% for XOM/CVX
-(79.08%–79.78%). KO/PEP's 0% frequency reflects no trades, not a successful
+Across 50,000 moving-block paths, the 36-month loss frequency was 44.94% for
+V/MA (finite-path 95% interval 44.50%–45.38%) and 84.74% for XOM/CVX
+(84.42%–85.05%). KO/PEP's 0% frequency reflects no trades, not a successful
 strategy. These intervals quantify Monte Carlo sampling error only.
 
-The five new sessions generated no entry. XOM/CVX finished at Z = −1.95 with a
-0.011 trailing cointegration p-value, close to but still inside the frozen ±2.0
-entry threshold. All three pairs therefore remained flat with no pending execution
-audit. The adjusted-price prefix hash changed, so small result drift combines new
-sessions with upstream vendor revision risk.
+The forward-only XOM/CVX ENTRY observed from the 27 November session now has a
+30 November daily-bar reference: adjusted and raw closes of 161.5000 for XOM and
+211.9900 for CVX. These are audit values, not claimed fills. XOM/CVX remained in a
+paper HOLD state on 4 December at Z = −2.27 with trailing p = 0.011; the other two
+pairs were flat. The adjusted-price prefix hash changed, so result drift combines
+new sessions with upstream vendor revision risk.
 
 Cost and formation-window sensitivity changed outcomes materially. Descriptive
 Fama-French alpha estimates were not statistically persuasive and are not proof
 of implementable alpha. The current result is therefore **no demonstrated
-statistical-arbitrage edge**. See `RUN_2026-11-22.md`,
+statistical-arbitrage edge**. See `RUN_2026-12-06.md`,
 `results/stat_arb_current/FORWARD_SIGNAL_AUDIT.md`, and `STAT_ARB_GUIDE.md`.
 
 ## Historical data refresh · 7 November 2026
@@ -244,7 +247,8 @@ The historical engine resamples contiguous three-month blocks of **joint** ARKK/
 - `RUN_2026-10-11.md`: archived initial historical research report.
 - `RUN_2026-11-08.md`: prior frozen stat-arb refresh and validation report.
 - `RUN_2026-11-15.md`: prior frozen stat-arb refresh and validation report.
-- `RUN_2026-11-22.md`: latest frozen stat-arb and discovery-system validation report.
+- `RUN_2026-11-22.md`: prior frozen stat-arb and discovery-system validation report.
+- `RUN_2026-12-06.md`: latest frozen stat-arb and discovery-system validation report.
 - `render_historical_results.py`: regenerate both pages from aggregate JSON and shared layout.
 - `CHANGELOG.md`: version history and methodological upgrades.
 - `STAT_ARB_GUIDE.md`: frozen pair protocol, data caveats, and roadmap.
