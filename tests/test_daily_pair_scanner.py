@@ -1,5 +1,6 @@
 """Offline guardrail tests for daily discovery (no internet required)."""
 import unittest
+from unittest.mock import patch
 from datetime import datetime, timedelta, timezone
 import numpy as np
 import pandas as pd
@@ -57,6 +58,31 @@ class DailyDiscoveryTests(unittest.TestCase):
         self.assertTrue(-1 <= result["correlation"] <= 1)
         self.assertTrue(0 <= result["p"] <= 1)
         self.assertGreater(result["beta"], 0)
+
+    def test_thresholds_use_unrounded_values(self):
+        # Each case sits just inside/outside a screening boundary.
+        base = {"a": "A", "b": "B", "pair": "A/B", "industry": "Peers",
+                "correlation": .8, "z": 2.1, "p": .01, "q": 1.,
+                "beta": 1., "beta_drift_pct": 20., "cointegration_tested": True}
+        cases = [
+            ({"p": .049999999}, "fdr", True),
+            ({"correlation": .750004}, "correlation", True),
+            ({"z": 1.99999}, "deviation", False),
+            ({"beta_drift_pct": 30.04}, "beta_stable", False),
+            ({"beta": .000004}, "beta_stable", True),
+        ]
+        for overrides, gate, expected in cases:
+            with self.subTest(overrides=overrides):
+                with patch.object(d, "all_candidates", return_value=[("A", "B", "Peers")]), \
+                     patch.object(d, "select_as_of", return_value=("2026-11-17", ["A", "B"])), \
+                     patch.object(d, "measure", return_value={**base, **overrides}):
+                    result = d.scan(pd.DataFrame(), datetime(2026, 11, 18, tzinfo=timezone.utc))
+                row = result["pairs"][0]
+                self.assertEqual(row["gates"][gate], expected)
+                for key, value in overrides.items():
+                    self.assertEqual(row[key], value)
+                self.assertEqual(result["summary"]["fdr_survivors"], int(row["gates"]["fdr"]))
+                self.assertEqual(row["status"] == "research_candidate", all(row["gates"].values()))
 
 
 if __name__ == "__main__":

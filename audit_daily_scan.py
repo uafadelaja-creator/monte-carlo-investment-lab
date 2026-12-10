@@ -99,7 +99,7 @@ def load_checkpoint(scan: dict) -> tuple[pd.DataFrame, str, Path]:
     raw=gzip.decompress(snapshot.read_bytes())
     sha=hashlib.sha256(raw).hexdigest()
     require(sha==meta.get("sha256_uncompressed_csv"),"Input price SHA-256 mismatch")
-    prices=pd.read_csv(snapshot,index_col="date",parse_dates=["date"])
+    prices=pd.read_csv(snapshot,index_col="date",parse_dates=["date"],float_precision="round_trip")
     require(prices.index.is_monotonic_increasing and prices.index.is_unique,
             "Input dates not unique and increasing")
     require(prices.columns.is_unique,"Input tickers duplicated")
@@ -190,7 +190,9 @@ def audit(scan_path:Path=SCAN, reviews_path:Path=REVIEWS) -> dict:
             "cointegration":measure["p"]<.05,"correlation":measure["correlation"]>.75,
             "deviation":abs(measure["z"])>=2,"fdr":adjusted<.05,"beta_stable":stable,
         }
-        require(row.get("gates")==calculated_gates,row["pair"]+" gate mismatch")
+        require(row.get("gates")==calculated_gates,
+                f"{row['pair']} gate mismatch: published={row.get('gates')}, "
+                f"recomputed={calculated_gates}; metrics={measure}, q={adjusted}")
         classifications[row["pair"]]=expected
     summary=scan["summary"]
     require(summary["pairs_enumerated"]==len(rows),"Wrong number of generated pairs")

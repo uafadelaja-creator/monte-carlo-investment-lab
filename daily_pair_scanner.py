@@ -182,11 +182,13 @@ def measure(a: str, b: str, industry: str, prices: pd.DataFrame, as_of: str) -> 
     p = float(coint(y, x, trend="c", autolag="aic")[1]) if tested else 1.0
     if not math.isfinite(p):
         raise ValueError("Invalid cointegration p-value")
+    # Retain full precision for gates, BH adjustment, ranking and reproducibility.
+    # The browser formats these numbers for display only.
     return {
         "a": a, "b": b, "pair": f"{a}/{b}", "industry": industry,
-        "correlation": round(corr, 5), "z": round(float(z), 4),
-        "p": p, "q": 1.0, "beta": round(float(beta), 5),
-        "beta_drift_pct": round(float(drift * 100), 1),
+        "correlation": corr, "z": float(z),
+        "p": p, "q": 1.0, "beta": float(beta),
+        "beta_drift_pct": float(drift * 100),
         "cointegration_tested": tested,
     }
 
@@ -212,7 +214,7 @@ def scan(prices: pd.DataFrame, now: datetime, previous: dict | None = None) -> d
     prior_seen = set((previous or {}).get("ever_qualified_pairs", []))
     qualified_now = set()
     for row, q in zip(rows, qvalues):
-        row["q"] = round(q, 8)
+        row["q"] = float(q)
         if row.get("status") == "data_unavailable":
             continue
         nominal = row["p"] < .05 and row["correlation"] > .75 and abs(row["z"]) >= 2
@@ -227,7 +229,6 @@ def scan(prices: pd.DataFrame, now: datetime, previous: dict | None = None) -> d
         }
         row["status"] = ("research_candidate" if qualified else
                          "preliminary_watch" if nominal else "not_qualified")
-        row["p"] = round(row["p"], 8)
         if qualified:
             qualified_now.add(row["pair"])
         row["first_qualified_today"] = qualified and row["pair"] not in prior_seen

@@ -27,7 +27,7 @@ class ModelAuditTests(unittest.TestCase):
         expected=screen.measure("A","B","Synthetic",self.prices,self.cutoff)
         actual=audit.independent_measure(self.prices,"A","B",self.cutoff)
         self.assertIsNotNone(actual)
-        for key,tol in [("p",1e-6),("z",1e-4),("beta",1e-4),("correlation",1e-4),("beta_drift_pct",.1)]:
+        for key,tol in [("p",1e-10),("z",1e-10),("beta",1e-10),("correlation",1e-10),("beta_drift_pct",1e-9)]:
             self.assertAlmostEqual(expected[key],actual[key],delta=tol)
 
     def test_bh_multiple_testing(self):
