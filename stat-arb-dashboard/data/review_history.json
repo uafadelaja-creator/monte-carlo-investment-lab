@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
   "kind": "PAIR_LAB_EXPLORATORY_DATED_REVIEWS",
-  "updated_at_utc": "2026-12-11T12:09:55.245160+00:00",
-  "data_through": "2026-12-10",
+  "updated_at_utc": "2026-12-12T12:23:30.044750+00:00",
+  "data_through": "2026-12-11",
   "reviews_per_day": 2,
-  "total_reviews": 40,
-  "unique_pairs_reviewed": 40,
-  "review_dates": 20,
+  "total_reviews": 42,
+  "unique_pairs_reviewed": 42,
+  "review_dates": 21,
   "records": [
     {
       "id": "2026-11-17:AVGO/ON",
@@ -8237,6 +8237,427 @@
         "max_drawdown_pct": null,
         "win_rate_pct": null,
         "examples": [],
+        "limitations": "Selected on current data, non-overlapping examples only, simplified closes and costs; excludes real slippage, spreads, dividends, borrow recall, margin and market impact. Not an independent forward backtest."
+      },
+      "source": "Yahoo Finance via yfinance auto-adjusted closes; exploratory, unverified execution",
+      "risk_note": "This dated review is exploratory, not a recommendation. No independent forward P/L or executable arbitrage has been established.",
+      "provenance_status": "checkpoint_available_subject_to_audit"
+    },
+    {
+      "id": "2026-12-12:KMB/MDLZ",
+      "review_date": "2026-12-12",
+      "data_through": "2026-12-11",
+      "input_provenance": {
+        "path": "stat-arb-dashboard/data/source-snapshots/2026-12-11-b0ee1cb7263e079e.csv.gz",
+        "sha256_uncompressed_csv": "b0ee1cb7263e079eb224471ddff5b1708364f4f7e8b4b1a6c2098931a1b1f274",
+        "market_date": "2026-12-11",
+        "ticker_count": 75,
+        "calendar_rows": 501,
+        "timestamp_utc": "2026-12-12T12:23:30.044750+00:00",
+        "provider": "Yahoo Finance via yfinance auto_adjust=True; third-party data not independently certified",
+        "method": "Normalized price input downloaded once for scanning and deep reviews; CSV gzip checksum uses uncompressed UTF-8"
+      },
+      "pair": "KMB/MDLZ",
+      "a": "KMB",
+      "b": "MDLZ",
+      "industry": "Consumer staples",
+      "classification": "not_qualified",
+      "verdict": "Does not pass the research screening gates. No trade is justified from this model.",
+      "relative_value_explanation": "The modeled spread is inside the usual \u00b12 standard-deviation observation band; no fresh divergence threshold is met.",
+      "metrics": {
+        "correlation_90d": 0.54554796873317,
+        "z_score_60d": 0.12027621762415268,
+        "engle_granger_p": 0.24269983873814838,
+        "universe_fdr_q": 1.0,
+        "hedge_beta_log_price": 0.5593144169963937,
+        "beta_drift_pct": 355.51330825255445,
+        "half_life_sessions_estimate": 13.706596,
+        "half_window_eg_p": [
+          0.334202,
+          0.461682
+        ]
+      },
+      "gates": {
+        "cointegration": false,
+        "correlation": false,
+        "deviation": false,
+        "fdr": false,
+        "beta_stable": false
+      },
+      "z_history": [
+        {
+          "date": "2026-10-28",
+          "z": 1.039144
+        },
+        {
+          "date": "2026-10-29",
+          "z": 1.290499
+        },
+        {
+          "date": "2026-10-30",
+          "z": 0.47423
+        },
+        {
+          "date": "2026-11-02",
+          "z": 0.307642
+        },
+        {
+          "date": "2026-11-03",
+          "z": -0.326426
+        },
+        {
+          "date": "2026-11-04",
+          "z": 0.269969
+        },
+        {
+          "date": "2026-11-05",
+          "z": 0.742055
+        },
+        {
+          "date": "2026-11-06",
+          "z": 0.434038
+        },
+        {
+          "date": "2026-11-09",
+          "z": 1.154212
+        },
+        {
+          "date": "2026-11-10",
+          "z": 0.871801
+        },
+        {
+          "date": "2026-11-11",
+          "z": 0.41031
+        },
+        {
+          "date": "2026-11-12",
+          "z": 0.055875
+        },
+        {
+          "date": "2026-11-13",
+          "z": 0.407658
+        },
+        {
+          "date": "2026-11-16",
+          "z": 0.840213
+        },
+        {
+          "date": "2026-11-17",
+          "z": 0.248531
+        },
+        {
+          "date": "2026-11-18",
+          "z": 0.084423
+        },
+        {
+          "date": "2026-11-19",
+          "z": -0.205542
+        },
+        {
+          "date": "2026-11-20",
+          "z": -0.019287
+        },
+        {
+          "date": "2026-11-23",
+          "z": 0.346538
+        },
+        {
+          "date": "2026-11-24",
+          "z": 0.457302
+        },
+        {
+          "date": "2026-11-25",
+          "z": 0.492543
+        },
+        {
+          "date": "2026-11-27",
+          "z": 0.420094
+        },
+        {
+          "date": "2026-11-30",
+          "z": 0.26988
+        },
+        {
+          "date": "2026-12-01",
+          "z": 0.290987
+        },
+        {
+          "date": "2026-12-02",
+          "z": 0.690049
+        },
+        {
+          "date": "2026-12-03",
+          "z": 0.867638
+        },
+        {
+          "date": "2026-12-04",
+          "z": 1.220633
+        },
+        {
+          "date": "2026-12-07",
+          "z": 1.109343
+        },
+        {
+          "date": "2026-12-08",
+          "z": 0.59404
+        },
+        {
+          "date": "2026-12-09",
+          "z": 0.333369
+        },
+        {
+          "date": "2026-12-10",
+          "z": -0.319762
+        },
+        {
+          "date": "2026-12-11",
+          "z": 0.120276
+        }
+      ],
+      "retrospective_replay": {
+        "label": "RETROSPECTIVE EXAMPLES ONLY - current pair selection uses later data",
+        "sessions_examined": 150,
+        "events": 0,
+        "hold_sessions": 5,
+        "entry": "next session closing price after close-based signal",
+        "exit": "closing price five sessions after entry",
+        "entry_z": 2,
+        "cost_assumption_bps_per_leg_per_side": 10,
+        "borrow_apr_assumption_pct": 3.0,
+        "equal_dollar_legs": true,
+        "cumulative_net_return_pct": null,
+        "max_drawdown_pct": null,
+        "win_rate_pct": null,
+        "examples": [],
+        "limitations": "Selected on current data, non-overlapping examples only, simplified closes and costs; excludes real slippage, spreads, dividends, borrow recall, margin and market impact. Not an independent forward backtest."
+      },
+      "source": "Yahoo Finance via yfinance auto-adjusted closes; exploratory, unverified execution",
+      "risk_note": "This dated review is exploratory, not a recommendation. No independent forward P/L or executable arbitrage has been established.",
+      "provenance_status": "checkpoint_available_subject_to_audit"
+    },
+    {
+      "id": "2026-12-12:UAL/AAL",
+      "review_date": "2026-12-12",
+      "data_through": "2026-12-11",
+      "input_provenance": {
+        "path": "stat-arb-dashboard/data/source-snapshots/2026-12-11-b0ee1cb7263e079e.csv.gz",
+        "sha256_uncompressed_csv": "b0ee1cb7263e079eb224471ddff5b1708364f4f7e8b4b1a6c2098931a1b1f274",
+        "market_date": "2026-12-11",
+        "ticker_count": 75,
+        "calendar_rows": 501,
+        "timestamp_utc": "2026-12-12T12:23:30.044750+00:00",
+        "provider": "Yahoo Finance via yfinance auto_adjust=True; third-party data not independently certified",
+        "method": "Normalized price input downloaded once for scanning and deep reviews; CSV gzip checksum uses uncompressed UTF-8"
+      },
+      "pair": "UAL/AAL",
+      "a": "UAL",
+      "b": "AAL",
+      "industry": "Airlines",
+      "classification": "not_qualified",
+      "verdict": "Does not pass the research screening gates. No trade is justified from this model.",
+      "relative_value_explanation": "The modeled spread is inside the usual \u00b12 standard-deviation observation band; no fresh divergence threshold is met.",
+      "metrics": {
+        "correlation_90d": 0.9012865910056138,
+        "z_score_60d": 1.867370912011253,
+        "engle_granger_p": 0.23927007046431414,
+        "universe_fdr_q": 1.0,
+        "hedge_beta_log_price": 0.7181382354294005,
+        "beta_drift_pct": 7.054086746491365,
+        "half_life_sessions_estimate": 8.67678,
+        "half_window_eg_p": [
+          0.048378,
+          0.045175
+        ]
+      },
+      "gates": {
+        "cointegration": false,
+        "correlation": true,
+        "deviation": false,
+        "fdr": false,
+        "beta_stable": true
+      },
+      "z_history": [
+        {
+          "date": "2026-10-28",
+          "z": -1.044875
+        },
+        {
+          "date": "2026-10-29",
+          "z": -0.797512
+        },
+        {
+          "date": "2026-10-30",
+          "z": -0.71551
+        },
+        {
+          "date": "2026-11-02",
+          "z": 0.075629
+        },
+        {
+          "date": "2026-11-03",
+          "z": -0.063451
+        },
+        {
+          "date": "2026-11-04",
+          "z": 1.233652
+        },
+        {
+          "date": "2026-11-05",
+          "z": 0.933579
+        },
+        {
+          "date": "2026-11-06",
+          "z": 1.203314
+        },
+        {
+          "date": "2026-11-09",
+          "z": 1.759784
+        },
+        {
+          "date": "2026-11-10",
+          "z": 1.95457
+        },
+        {
+          "date": "2026-11-11",
+          "z": 1.186465
+        },
+        {
+          "date": "2026-11-12",
+          "z": 0.371405
+        },
+        {
+          "date": "2026-11-13",
+          "z": -0.038586
+        },
+        {
+          "date": "2026-11-16",
+          "z": 0.360506
+        },
+        {
+          "date": "2026-11-17",
+          "z": -0.612264
+        },
+        {
+          "date": "2026-11-18",
+          "z": -0.300104
+        },
+        {
+          "date": "2026-11-19",
+          "z": -0.412507
+        },
+        {
+          "date": "2026-11-20",
+          "z": -0.175249
+        },
+        {
+          "date": "2026-11-23",
+          "z": 0.87273
+        },
+        {
+          "date": "2026-11-24",
+          "z": 0.749727
+        },
+        {
+          "date": "2026-11-25",
+          "z": -0.498326
+        },
+        {
+          "date": "2026-11-27",
+          "z": 0.338403
+        },
+        {
+          "date": "2026-11-30",
+          "z": -0.288936
+        },
+        {
+          "date": "2026-12-01",
+          "z": 0.507164
+        },
+        {
+          "date": "2026-12-02",
+          "z": 0.784967
+        },
+        {
+          "date": "2026-12-03",
+          "z": 1.300987
+        },
+        {
+          "date": "2026-12-04",
+          "z": 1.186205
+        },
+        {
+          "date": "2026-12-07",
+          "z": 0.510261
+        },
+        {
+          "date": "2026-12-08",
+          "z": 0.582517
+        },
+        {
+          "date": "2026-12-09",
+          "z": 1.269859
+        },
+        {
+          "date": "2026-12-10",
+          "z": 0.276543
+        },
+        {
+          "date": "2026-12-11",
+          "z": 1.867371
+        }
+      ],
+      "retrospective_replay": {
+        "label": "RETROSPECTIVE EXAMPLES ONLY - current pair selection uses later data",
+        "sessions_examined": 150,
+        "events": 4,
+        "hold_sessions": 5,
+        "entry": "next session closing price after close-based signal",
+        "exit": "closing price five sessions after entry",
+        "entry_z": 2,
+        "cost_assumption_bps_per_leg_per_side": 10,
+        "borrow_apr_assumption_pct": 3.0,
+        "equal_dollar_legs": true,
+        "cumulative_net_return_pct": 4.124802,
+        "max_drawdown_pct": 0.0,
+        "win_rate_pct": 100.0,
+        "examples": [
+          {
+            "signal_date": "2026-05-19",
+            "entry_date": "2026-05-20",
+            "exit_date": "2026-05-28",
+            "z_at_signal": -2.135446,
+            "direction": "LONG_A_SHORT_B",
+            "gross_return_pct": 2.128398,
+            "net_return_pct": 1.898637
+          },
+          {
+            "signal_date": "2026-06-25",
+            "entry_date": "2026-06-26",
+            "exit_date": "2026-07-06",
+            "z_at_signal": 2.005776,
+            "direction": "SHORT_A_LONG_B",
+            "gross_return_pct": 0.990373,
+            "net_return_pct": 0.760611
+          },
+          {
+            "signal_date": "2026-07-23",
+            "entry_date": "2026-07-24",
+            "exit_date": "2026-07-31",
+            "z_at_signal": 2.39899,
+            "direction": "SHORT_A_LONG_B",
+            "gross_return_pct": 1.434251,
+            "net_return_pct": 1.20449
+          },
+          {
+            "signal_date": "2026-10-16",
+            "entry_date": "2026-10-19",
+            "exit_date": "2026-10-26",
+            "z_at_signal": -3.359625,
+            "direction": "LONG_A_SHORT_B",
+            "gross_return_pct": 0.436111,
+            "net_return_pct": 0.206349
+          }
+        ],
         "limitations": "Selected on current data, non-overlapping examples only, simplified closes and costs; excludes real slippage, spreads, dividends, borrow recall, margin and market impact. Not an independent forward backtest."
       },
       "source": "Yahoo Finance via yfinance auto-adjusted closes; exploratory, unverified execution",
