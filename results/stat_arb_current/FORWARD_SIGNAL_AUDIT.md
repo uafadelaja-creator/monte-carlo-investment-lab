@@ -8,9 +8,9 @@ historical signals as if they had been observed in real time.
 
 | Pair | Signal date | Event | State | Z-score | Coint. p | Execution audit |
 |---|---|---|---|---:|---:|---|
-| KO/PEP | 2026-12-04 | FLAT | flat | n/a | n/a | not_applicable |
-| V/MA | 2026-12-04 | FLAT | flat | -0.98 | 0.652 | not_applicable |
-| XOM/CVX | 2026-12-04 | HOLD | long_first_short_second | -2.27 | 0.011 | not_applicable |
+| KO/PEP | 2026-12-11 | FLAT | flat | n/a | n/a | not_applicable |
+| V/MA | 2026-12-11 | FLAT | flat | -0.27 | 0.546 | not_applicable |
+| XOM/CVX | 2026-12-11 | EXIT | flat | -1.22 | 0.057 | not_applicable |
 
 Resolved prospective entries: **1**.
 

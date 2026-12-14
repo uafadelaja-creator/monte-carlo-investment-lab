@@ -1,4 +1,4 @@
-# Historical data + statistical-arbitrage research (v0.11)
+# Historical data + statistical-arbitrage research (v0.12)
 
 This empirical module is separate from the original assumption-driven `simulate.py`.
 It tests predeclared pairs and does not generate live trade alerts or assert alpha.
@@ -89,6 +89,19 @@ does not choose a winner after seeing the holdout.
      --report results/stat_arb/FORWARD_SIGNAL_AUDIT.md
    ```
 
+10. When the separate daily scanner produces a `research_candidate`, freeze it
+    before any later completed-session return exists:
+
+    ```bash
+    python discovery_candidate_audit.py \
+      --scan stat-arb-dashboard/data/daily_discovery.json \
+      --ledger results/discovery_candidate_ledger.csv \
+      --report results/DISCOVERY_CANDIDATE_AUDIT.md
+    ```
+
+    This creates a separate chained research ledger. It cannot add a candidate to
+    the fixed three-pair holdout and does not create an order or trade alert.
+
 ## Outputs
 
 The baseline report for each pair contains net return, CAGR, volatility, Sharpe and
@@ -115,6 +128,14 @@ observed entry remains pending until a later run has the next completed session.
 The resolution stores adjusted model prices and raw open/close audit references,
 plus daily range and trailing dollar-volume context. These are not proof of an
 executable fill. Bid/ask quotes and borrow inventory remain unavailable.
+
+The discovery-candidate ledger is distinct from both the fixed holdout and its
+forward state ledger. Every qualifying scanner observation is frozen, preventing
+the later selection of only a winning candidate. Protocol
+`daily-discovery-forward-outcome-v1` records the next completed adjusted close as
+a paper reference, beta-hedged gross-normalized weights, XLU or the declared sector
+ETF, 5/20/60-session checkpoints (20 primary), 10 bps turnover cost, and 3% annual
+hypothetical short borrow. No reference or outcome is populated before it exists.
 
 ## Data and research sources
 
@@ -256,6 +277,33 @@ combined-gate or FDR-qualified candidates. Its independent saved-input audit
 passes. A continuous synthetic fixture now covers entry → resolution → exit or
 reversal in one chain, and the full suite contains 44 passing tests.
 
+## Sequential update, 13 December 2026
+
+Five additional sessions extended the unchanged frozen holdout through
+11 December. No new historical entry occurred. V/MA remains at two entries and
+−0.005% net; KO/PEP remains inactive; XOM/CVX remains at three entries and
+−2.72% net. Its 36-month moving-block loss frequency is 87.39% (Monte Carlo
+95% interval 87.09%–87.68%); V/MA's is 44.74% (44.30%–45.17%). The adjusted-price
+prefix hash changed again, so differences combine new sessions and vendor revision.
+
+The prospective XOM/CVX paper state recorded an EXIT on 11 December at
+Z = −1.22 and trailing p = 0.057. The prior 30 November reference remains the
+only resolved prospective entry. No new fill is asserted.
+
+The separate daily discovery layer produced its first research candidate:
+SO/XEL on 11 December. Full-precision values were correlation 0.7529458890,
+Z = 4.0528534661, Engle–Granger p = 0.0001014464, BH-FDR q = 0.0115141674,
+hedge beta 1.0253068700, and half-window beta drift 4.5497%. The precommitted
+research direction is short SO / long XEL at gross-normalized weights
+−0.4937523369 / +0.5062476631, benchmarked to XLU. Its 5-, 20-, and 60-session
+outcomes are all pending because no later completed session existed at freezing.
+
+The saved-input daily audit passes through 11 December: 227 pairs enumerated,
+170 cointegration tests, two nominal/FDR survivors, one final candidate, and
+44 archived deep reviews. Four new ledger tests cover full-precision freezing,
+CSV round trips, idempotency, and mutation detection. The full suite contains
+50 passing tests. One candidate is insufficient evidence of calibration or alpha.
+
 ## Roadmap
 
 1. Continue both frozen ledgers without treating weekly runs as independent tests.
@@ -265,8 +313,8 @@ reversal in one chain, and the full suite contains 44 passing tests.
    available.
 4. Accumulate enough prospective events before evaluating execution slippage or
    considering any real-money use.
-5. Add a versioned prospective outcome ledger that separates reference-price
-   movement from later execution-cost scenarios without revising the event chain.
-6. Continue forward-only daily discovery records until qualified candidates exist;
-   only then define and freeze an outcome evaluation before observing returns.
+5. Resolve the already-frozen SO/XEL next-session reference and 5/20/60-session
+   outcomes mechanically as sessions mature; never revise its direction or rules.
+6. Continue freezing every future discovery qualifier, including failures, and
+   evaluate the cohort only after enough independent primary outcomes accumulate.
 
