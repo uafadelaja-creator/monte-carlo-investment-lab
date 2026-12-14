@@ -12,6 +12,7 @@ on:
       - "run_stat_arb_research.py"
       - "monitor_stat_arb.py"
       - "forward_signal_audit.py"
+      - "discovery_candidate_audit.py"
       - "tests/**"
       - "requirements*.txt"
       - ".github/workflows/empirical-research.yml"
@@ -27,6 +28,7 @@ on:
       - "run_stat_arb_research.py"
       - "monitor_stat_arb.py"
       - "forward_signal_audit.py"
+      - "discovery_candidate_audit.py"
       - "tests/**"
       - "requirements*.txt"
       - ".github/workflows/empirical-research.yml"
@@ -86,6 +88,14 @@ jobs:
             --data data \
             --ledger results/stat_arb/forward_signal_ledger.csv \
             --report results/stat_arb/FORWARD_SIGNAL_AUDIT.md
+
+      - name: Validate discovery-candidate outcome freeze
+        run: |
+          cp results/discovery_candidate_ledger.csv /tmp/discovery_candidate_ledger.csv
+          python discovery_candidate_audit.py \
+            --scan stat-arb-dashboard/data/daily_discovery.json \
+            --ledger /tmp/discovery_candidate_ledger.csv \
+            --report /tmp/DISCOVERY_CANDIDATE_AUDIT.md
 
       - name: Upload aggregate research outputs
         uses: actions/upload-artifact@v4

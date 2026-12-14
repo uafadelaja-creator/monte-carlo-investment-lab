@@ -22,6 +22,26 @@
 
 # Changelog
 
+## v0.12 · 13 December 2026
+
+- Extended the unchanged frozen-pair holdout through 11 December; no new
+  historical entries occurred. V/MA remains −0.005% net, KO/PEP remains inactive,
+  and XOM/CVX improved to −2.72% net while remaining an underpowered negative result.
+- Continued the immutable forward ledger: XOM/CVX recorded a paper EXIT, while
+  the earlier 30 November reference remains the only resolved prospective entry.
+- Froze SO/XEL, the first broader-discovery research candidate, before any later
+  completed session existed. Added a distinct chained outcome protocol with
+  5/20/60-session checkpoints, XLU comparison, and declared cost/borrow scenarios.
+- Preserved the discovery layer as hypothesis generation only; it does not revise
+  the three fixed pairs, create an order, or constitute a recommendation.
+- Validated the public scanner's full-precision threshold handling and independent
+  saved-input audit through 11 December: 227 pairs, 170 Engle–Granger tests, two
+  FDR survivors, one final research candidate, and 44 archived deep reviews.
+- Reproduced six aggregate/bootstrap outputs byte-for-byte in a second 50,000-path
+  run; 50 Python tests and all dashboard/site/audit checks pass.
+- Preserved the assumption-driven simulator and contribution-aware historical ETF
+  dashboard unchanged and separate from both empirical research layers.
+
 ## v0.11 · 6 December 2026
 
 - Extended the unchanged frozen-pair holdout through 4 December; XOM/CVX added
