@@ -13,6 +13,7 @@ on:
       - "monitor_stat_arb.py"
       - "forward_signal_audit.py"
       - "discovery_candidate_audit.py"
+      - "discovery_outcome_audit.py"
       - "tests/**"
       - "requirements*.txt"
       - ".github/workflows/empirical-research.yml"
@@ -29,6 +30,7 @@ on:
       - "monitor_stat_arb.py"
       - "forward_signal_audit.py"
       - "discovery_candidate_audit.py"
+      - "discovery_outcome_audit.py"
       - "tests/**"
       - "requirements*.txt"
       - ".github/workflows/empirical-research.yml"
@@ -97,6 +99,20 @@ jobs:
             --ledger /tmp/discovery_candidate_ledger.csv \
             --report /tmp/DISCOVERY_CANDIDATE_AUDIT.md
 
+      - name: Validate matured discovery outcomes
+        run: |
+          python download_prices.py \
+            --tickers SO XEL XLU \
+            --start 2026-12-11 \
+            --outdir /tmp/discovery_outcome_data
+          cp results/discovery_outcome_ledger.csv /tmp/discovery_outcome_ledger.csv
+          python discovery_outcome_audit.py \
+            --qualifications results/discovery_candidate_ledger.csv \
+            --prices /tmp/discovery_outcome_data/adjusted_close.csv \
+            --manifest /tmp/discovery_outcome_data/download_manifest.json \
+            --ledger /tmp/discovery_outcome_ledger.csv \
+            --report /tmp/DISCOVERY_OUTCOME_AUDIT.md
+
       - name: Upload aggregate research outputs
         uses: actions/upload-artifact@v4
         with:
@@ -116,4 +132,8 @@ jobs:
             results/stat_arb/MONITORING_LATEST.md
             results/stat_arb/forward_signal_ledger.csv
             results/stat_arb/FORWARD_SIGNAL_AUDIT.md
+            results/discovery_candidate_ledger.csv
+            results/DISCOVERY_CANDIDATE_AUDIT.md
+            results/discovery_outcome_ledger.csv
+            results/DISCOVERY_OUTCOME_AUDIT.md
 

@@ -22,6 +22,26 @@
 
 # Changelog
 
+## v0.13 · 20 December 2026
+
+- Extended the unchanged frozen-pair holdout through 18 December. No new
+  historical entries occurred: V/MA remains −0.005% net, KO/PEP remains inactive,
+  and XOM/CVX remains −2.72% net with a −3.27% maximum drawdown.
+- Continued the fixed-pair forward chain with all three pairs flat on 18 December;
+  no execution reference or trade was manufactured.
+- Added `discovery_outcome_audit.py`, a second immutable ledger that resolves every
+  frozen discovery qualification using a verified adjusted-price input hash.
+- Resolved SO/XEL's 14 December daily-bar reference without backfilling a result.
+  The 5/20/60-session outcomes remain pending under the original frozen direction.
+- Declared exact checkpoint counting, round-trip turnover cost, calendar-day borrow
+  calculation, sector-benchmark comparison, and all-candidate retention policy.
+- Re-audited the PAIR//LAB snapshot through 18 December: 227 pairs enumerated,
+  169 Engle–Granger tests, zero current FDR survivors, and 54 archived deep reviews.
+- Reproduced six aggregate/bootstrap outputs byte-for-byte in a second 50,000-path
+  run; 55 Python tests and all dashboard/site/audit checks pass.
+- Preserved the illustrative simulator and contribution-aware ETF bootstrap
+  unchanged and separate from both statistical-arbitrage research layers.
+
 ## v0.12 · 13 December 2026
 
 - Extended the unchanged frozen-pair holdout through 11 December; no new
