@@ -23,7 +23,7 @@ live in `assets/`. All displayed metrics, normalized historical chart series,
 and simulated percentile curves come from `results/historical_dashboard_data.json`.
 
 
-## Current research release: v0.12 · 13 December 2026
+## Current research release: v0.13 · 20 December 2026
 
 The repository now keeps four layers deliberately separate:
 
@@ -38,9 +38,8 @@ The repository now keeps four layers deliberately separate:
    universe and archives two rotating deep reviews per run. It is exploratory
    hypothesis generation, not a source of retrospective changes to layer 3.
 
-Version 0.12 preserves the third layer's frozen protocol, continues sequential
-monitoring and the prospective audit, and adds a separate outcome freeze for the
-first broader-discovery candidate:
+Version 0.13 preserves every earlier protocol and adds mechanical resolution of
+the already-frozen discovery candidate without changing its direction or horizons:
 
 - Fixed hypotheses: V/MA, KO/PEP, and XOM/CVX; no winner is selected ex post.
 - A 2023-01-03 holdout start with 252-day trailing formation, monthly refits,
@@ -62,50 +61,60 @@ first broader-discovery candidate:
 - A chained-SHA forward ledger that begins on 1 November 2026 without backfilling
   signals. Daily range/liquidity fields are audit context; bid/ask spread and
   borrow inventory remain explicitly unobserved.
-- The separate PAIR//LAB discovery run through 11 December enumerated 227 pairs,
-  tested 170 for cointegration, and produced its first research candidate after
-  the declared universe-wide FDR control: SO/XEL. This does not alter layer 3.
+- The separate PAIR//LAB discovery run through 18 December enumerated 227 pairs
+  and tested 169 for cointegration. No current pair survived the declared gates
+  or universe-wide FDR control; the historical SO/XEL qualification is preserved.
 - `discovery_candidate_audit.py` freezes every qualifying discovery observation
   before later-session returns exist. SO/XEL is now chained with its full-precision
   statistics, beta-hedged direction, XLU benchmark, 5/20/60-session checkpoints,
   and unchanged cost/borrow scenarios. It is a hypothesis, not a trade alert.
-- The discovery outcome protocol has SHA-256
-  `9daa67b71532adc7beaad319c35db135c48d54f8e10f679f70387830f30f63f9`;
-  its primary 20-session outcome is pending.
+- `discovery_outcome_audit.py` now resolves each candidate's next-session reference
+  and only matured 5/20/60-session checkpoints into a second append-only SHA chain.
+  It verifies the downloaded price hash and cannot revise the qualification ledger.
+- SO/XEL's 14 December paper reference is now frozen. Its 5-session checkpoint is
+  still pending because it falls after the 18 December data-through date.
+- The outcome calculation protocol has SHA-256
+  `d0790b4716693918c96f57740dbdfb47a31712f3d9abe52a38683e51f19b7e14`.
 - Full-precision scanner statistics now survive CSV parsing, gate evaluation,
   FDR ranking, audit replay, and boundary regression tests without display
   rounding changing a research classification.
 
 ### Current fixed holdout result
 
-The frozen protocol was refreshed on 3,004 adjusted daily observations through
-11 December 2026, with a 3 January 2023 holdout start. It produced five entries
+The frozen protocol was refreshed on 3,009 adjusted daily observations through
+18 December 2026, with a 3 January 2023 holdout start. It produced five entries
 across all pairs: V/MA netted −0.005%, KO/PEP stayed flat, and XOM/CVX netted
 −2.72%. Exposure ranged from 0% to 3.0%.
 
 Across 50,000 moving-block paths, the 36-month loss frequency was 44.74% for
-V/MA (finite-path 95% interval 44.30%–45.17%) and 87.39% for XOM/CVX
-(87.09%–87.68%). KO/PEP's 0% frequency reflects no trades, not a successful
+V/MA (finite-path 95% interval 44.30%–45.17%) and 89.67% for XOM/CVX
+(89.40%–89.94%). KO/PEP's 0% frequency reflects no trades, not a successful
 strategy. These intervals quantify Monte Carlo sampling error only.
 
 The forward-only XOM/CVX ENTRY observed from the 27 November session retains its
 30 November daily-bar reference: adjusted and raw closes of 161.5000 for XOM and
 211.9900 for CVX. These are audit values, not claimed fills. XOM/CVX recorded a
-paper EXIT on 11 December at Z = −1.22 with trailing p = 0.057; the other two
-pairs were flat. The adjusted-price prefix hash changed, so result drift combines
-new sessions with upstream vendor revision risk.
+paper EXIT on 11 December and was flat on 18 December at Z = −1.13 with trailing
+p = 0.057; the other two pairs were also flat. The adjusted-price prefix hash
+changed, so result drift combines new sessions with upstream vendor revision risk.
 
 Separately, SO/XEL qualified on 11 December with correlation 0.752946,
 Z = 4.052853, Engle–Granger p = 0.000101, universe-wide BH-FDR q = 0.011514,
 and 4.55% half-window beta drift. Its frozen research direction is short SO / long
 XEL with gross-normalized weights −0.493752 / +0.506248. Because no later completed
-session existed when the record was frozen, its reference and every outcome remain
-blank. No performance claim can yet be made.
+session existed when the record was frozen, no result was backfilled. Its first
+later-session adjusted-close reference is now dated 14 December: SO 92.4000,
+XEL 76.9800, and XLU 42.1500. These are audit values, not claimed fills.
+
+By 18 December the live scanner no longer classified SO/XEL as qualified:
+correlation was 0.745958, Z was 0.392015, and BH-FDR q was 0.832650. This is a
+descriptive state change, not a matured outcome. The formal 5-, 20-, and
+60-session results remain pending.
 
 Cost and formation-window sensitivity changed outcomes materially. Descriptive
 Fama-French alpha estimates were not statistically persuasive and are not proof
 of implementable alpha. The current result is therefore **no demonstrated
-statistical-arbitrage edge**. See `RUN_2026-12-13.md`,
+statistical-arbitrage edge**. See `RUN_2026-12-20.md`,
 `results/stat_arb_current/FORWARD_SIGNAL_AUDIT.md`, and `STAT_ARB_GUIDE.md`.
 
 ## Historical data refresh · 7 November 2026
@@ -273,7 +282,8 @@ The historical engine resamples contiguous three-month blocks of **joint** ARKK/
 - `RUN_2026-11-15.md`: prior frozen stat-arb refresh and validation report.
 - `RUN_2026-11-22.md`: prior frozen stat-arb and discovery-system validation report.
 - `RUN_2026-12-06.md`: prior frozen stat-arb and discovery-system validation report.
-- `RUN_2026-12-13.md`: latest frozen stat-arb refresh and first discovery-candidate outcome freeze.
+- `RUN_2026-12-13.md`: prior frozen stat-arb refresh and first discovery-candidate outcome freeze.
+- `RUN_2026-12-20.md`: latest fixed-pair refresh and mechanical discovery-reference resolution.
 - `render_historical_results.py`: regenerate both pages from aggregate JSON and shared layout.
 - `CHANGELOG.md`: version history and methodological upgrades.
 - `STAT_ARB_GUIDE.md`: frozen pair protocol, data caveats, and roadmap.
@@ -284,9 +294,11 @@ The historical engine resamples contiguous three-month blocks of **joint** ARKK/
 - `monitor_stat_arb.py`: idempotent frozen-protocol evidence ledger and vendor-revision check.
 - `forward_signal_audit.py`: append-only, hash-chained prospective state and execution audit.
 - `discovery_candidate_audit.py`: freeze every broader-discovery qualifier under one outcome protocol.
+- `discovery_outcome_audit.py`: resolve frozen references and matured checkpoints without backfilling.
 - `results/stat_arb_current/monitoring_ledger.csv`: dated aggregate evidence snapshots.
 - `results/stat_arb_current/forward_signal_ledger.csv`: forward observations from 1 November 2026 onward.
 - `results/discovery_candidate_ledger.csv`: chained discovery qualifications and frozen outcome metadata.
+- `results/discovery_outcome_ledger.csv`: chained reference and checkpoint observations.
 - `.github/workflows/empirical-research.yml`: repeatable tests and real-data run.
 - Earlier run reports remain preserved for auditability.
 

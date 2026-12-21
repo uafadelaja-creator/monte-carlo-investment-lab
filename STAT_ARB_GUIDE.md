@@ -1,4 +1,4 @@
-# Historical data + statistical-arbitrage research (v0.12)
+# Historical data + statistical-arbitrage research (v0.13)
 
 This empirical module is separate from the original assumption-driven `simulate.py`.
 It tests predeclared pairs and does not generate live trade alerts or assert alpha.
@@ -102,6 +102,25 @@ does not choose a winner after seeing the holdout.
     This creates a separate chained research ledger. It cannot add a candidate to
     the fixed three-pair holdout and does not create an order or trade alert.
 
+11. Resolve references and only matured checkpoints using a separately downloaded
+    candidate/benchmark file:
+
+    ```bash
+    python download_prices.py \
+      --tickers SO XEL XLU --start 2026-12-11 \
+      --outdir data/discovery_outcomes
+    python discovery_outcome_audit.py \
+      --qualifications results/discovery_candidate_ledger.csv \
+      --prices data/discovery_outcomes/adjusted_close.csv \
+      --manifest data/discovery_outcomes/download_manifest.json \
+      --ledger results/discovery_outcome_ledger.csv \
+      --report results/DISCOVERY_OUTCOME_AUDIT.md
+    ```
+
+    The script verifies the price-file SHA-256 against the manifest. Checkpoint N
+    is exactly N completed sessions after the next-session reference; unavailable
+    checkpoints remain absent rather than estimated.
+
 ## Outputs
 
 The baseline report for each pair contains net return, CAGR, volatility, Sharpe and
@@ -136,6 +155,13 @@ the later selection of only a winning candidate. Protocol
 a paper reference, beta-hedged gross-normalized weights, XLU or the declared sector
 ETF, 5/20/60-session checkpoints (20 primary), 10 bps turnover cost, and 3% annual
 hypothetical short borrow. No reference or outcome is populated before it exists.
+
+The separate outcome ledger preserves the qualification row unchanged. At a
+matured checkpoint it calculates frozen-weight gross return, deducts 10 bps on
+one gross dollar at both entry and exit, deducts 3% APR on the frozen short weight
+using elapsed calendar days/365, and compares net return with flat cash and the
+matched sector ETF. The calculation protocol has SHA-256
+`d0790b4716693918c96f57740dbdfb47a31712f3d9abe52a38683e51f19b7e14`.
 
 ## Data and research sources
 
@@ -304,6 +330,38 @@ The saved-input daily audit passes through 11 December: 227 pairs enumerated,
 CSV round trips, idempotency, and mutation detection. The full suite contains
 50 passing tests. One candidate is insufficient evidence of calibration or alpha.
 
+## Sequential update, 20 December 2026
+
+Five additional sessions extended the unchanged frozen holdout through
+18 December. No new historical entry occurred. V/MA remains at two entries and
+−0.005% net; KO/PEP remains inactive; XOM/CVX remains at three entries and
+−2.72% net with a −3.27% maximum drawdown. The 36-month moving-block loss
+frequencies are 44.74% (Monte Carlo 95% interval 44.30%–45.17%) for V/MA and
+89.67% (89.40%–89.94%) for XOM/CVX. KO/PEP's 0% remains inactivity.
+
+All fixed-pair forward states were flat on 18 December: V/MA Z = 0.52 with
+trailing p = 0.546, XOM/CVX Z = −1.13 with p = 0.057, and KO/PEP had no valid
+estimate. The prior 30 November XOM/CVX reference remains the only resolved
+fixed-pair prospective entry.
+
+SO/XEL's next-session reference is now mechanically resolved at the 14 December
+adjusted closes: SO 92.4000, XEL 76.9800, and XLU 42.1500. The qualification
+ledger remains unchanged; the new outcome ledger stores the reference under a
+separate hash chain. No 5-session checkpoint had matured by 18 December, because
+the fifth completed session after the reference is 21 December.
+
+The live discovery state no longer qualifies SO/XEL. By 18 December its
+correlation was 0.745958, Z was 0.392015, p was 0.011004, and BH-FDR q was
+0.832650; the correlation, deviation, and FDR gates failed. Across the current
+screen there were zero FDR survivors and zero research candidates. This state
+change is descriptive and is not substituted for the precommitted outcome.
+
+The saved-input scanner audit passes through 18 December: 227 pairs enumerated,
+169 cointegration tests, zero current FDR survivors, and 54 archived deep reviews.
+Five new tests cover session counting, round-trip costs, borrow drag, chain
+idempotency/mutation detection, missing benchmarks, and source-hash verification.
+The full suite contains 55 passing tests.
+
 ## Roadmap
 
 1. Continue both frozen ledgers without treating weekly runs as independent tests.
@@ -313,8 +371,8 @@ CSV round trips, idempotency, and mutation detection. The full suite contains
    available.
 4. Accumulate enough prospective events before evaluating execution slippage or
    considering any real-money use.
-5. Resolve the already-frozen SO/XEL next-session reference and 5/20/60-session
-   outcomes mechanically as sessions mature; never revise its direction or rules.
+5. Resolve SO/XEL's 5/20/60-session outcomes mechanically as they mature; never
+   revise its direction, benchmark, costs, or primary horizon.
 6. Continue freezing every future discovery qualifier, including failures, and
    evaluate the cohort only after enough independent primary outcomes accumulate.
 
