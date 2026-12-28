@@ -13,6 +13,8 @@ import json
 from datetime import date
 from pathlib import Path
 
+import exchange_calendars as xcals
+import numpy as np
 import pandas as pd
 
 import discovery_candidate_audit as candidate_audit
@@ -133,12 +135,28 @@ def _aligned_prices(prices: pd.DataFrame, tickers: list[str]) -> pd.DataFrame:
     missing = sorted(set(tickers) - set(prices.columns))
     if missing:
         raise ValueError(f"Outcome prices missing required tickers: {missing}")
-    aligned = prices[tickers].apply(pd.to_numeric, errors="coerce").dropna()
+    aligned = prices[tickers].apply(pd.to_numeric, errors="coerce")
     if aligned.empty:
         raise ValueError("No complete candidate/benchmark price sessions")
     if not aligned.index.is_monotonic_increasing or aligned.index.has_duplicates:
         raise ValueError("Price dates must be unique and increasing")
     return aligned
+
+
+def _scheduled_prices(aligned: pd.DataFrame, signal_date: pd.Timestamp) -> pd.DataFrame:
+    """Index by exchange sessions, not by the rows that happened to download."""
+    last_date = aligned.index[-1]
+    if last_date <= signal_date:
+        return aligned.iloc[:0]
+    start = signal_date + pd.Timedelta(days=1)
+    calendar = xcals.get_calendar("XNYS", start=signal_date, end=last_date + pd.Timedelta(days=7))
+    dates = calendar.sessions_in_range(start, last_date)
+    return aligned.reindex(dates)
+
+
+def _require_prices(prices: pd.Series) -> None:
+    if not np.isfinite(prices).all() or not (prices > 0).all():
+        raise ValueError(f"Missing or invalid outcome prices on exchange session {prices.name.date()}")
 
 
 def build_resolution_rows(
@@ -156,12 +174,12 @@ def build_resolution_rows(
         benchmark = str(qualification["benchmark"])
         aligned = _aligned_prices(prices, [a, b, benchmark])
         signal_date = pd.Timestamp(qualification["signal_date"])
-        later = aligned.index[aligned.index > signal_date]
-        if len(later) == 0:
+        scheduled = _scheduled_prices(aligned, signal_date)
+        if scheduled.empty:
             continue
-        reference_date = later[0]
-        reference_position = aligned.index.get_loc(reference_date)
-        reference = aligned.loc[reference_date]
+        reference_date = scheduled.index[0]
+        reference = scheduled.iloc[0]
+        _require_prices(reference)
         common = {
             "observed_on": observed_on,
             "signal_date": signal_date.date().isoformat(),
@@ -193,11 +211,11 @@ def build_resolution_rows(
             }
         )
         for sessions in OUTCOME_PROTOCOL["checkpoints"]:
-            target_position = reference_position + sessions
-            if target_position >= len(aligned):
+            if sessions >= len(scheduled):
                 continue
-            checkpoint_date = aligned.index[target_position]
-            checkpoint = aligned.iloc[target_position]
+            checkpoint_date = scheduled.index[sessions]
+            checkpoint = scheduled.iloc[sessions]
+            _require_prices(checkpoint)
             weight_a = float(qualification["target_weight_a"])
             weight_b = float(qualification["target_weight_b"])
             gross = (
@@ -251,8 +269,8 @@ def render_report(ledger: pd.DataFrame) -> str:
         "| Pair | Signal | Reference | 5 sessions | 20 sessions | 60 sessions |",
         "|---|---|---|---|---|---|",
     ]
-    for pair in ledger.get("pair", pd.Series(dtype=str)).drop_duplicates():
-        subset = ledger[ledger["pair"] == pair]
+    group_keys = ["pair", "signal_date", "qualification_protocol_sha256"]
+    for (pair, _, _), subset in ledger.groupby(group_keys, sort=False):
         reference = subset[subset["record_type"] == "reference"].iloc[-1]
         checkpoints = {
             int(float(row["checkpoint_sessions"])): row
@@ -263,7 +281,10 @@ def render_report(ledger: pd.DataFrame) -> str:
             row = checkpoints.get(sessions)
             cells.append(
                 "pending" if row is None
-                else f"{float(row['net_return']):+.2%} net"
+                else (
+                    f"{row['checkpoint_date']}: {float(row['net_return']):+.2%} net "
+                    f"vs. {float(row['benchmark_return']):+.2%} {row['benchmark']}"
+                )
             )
         lines.append(
             f"| {pair} | {reference['signal_date']} | {reference['reference_date']} | "
@@ -275,6 +296,9 @@ def render_report(ledger: pd.DataFrame) -> str:
         "",
         "- The reference is the first completed adjusted-close session after the signal.",
         "- Checkpoint N is exactly N completed sessions after that reference.",
+        "- Exchange session dates come from XNYS; a missing endpoint cannot move a checkpoint.",
+        "- Each checkpoint uses both adjusted endpoints from the same download. Earlier",
+        "  reference rows retain their original values, even if the vendor revises history.",
         "- Net return deducts 10 bps at entry and exit plus 3% APR on short notional.",
         "- Comparisons use flat cash and the matched sector ETF over identical dates.",
         "- Every qualifier remains in the ledger whether it wins or loses.",
