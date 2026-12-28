@@ -1,4 +1,4 @@
-# Historical data + statistical-arbitrage research (v0.13)
+# Historical data + statistical-arbitrage research (v0.14)
 
 This empirical module is separate from the original assumption-driven `simulate.py`.
 It tests predeclared pairs and does not generate live trade alerts or assert alpha.
@@ -118,8 +118,9 @@ does not choose a winner after seeing the holdout.
     ```
 
     The script verifies the price-file SHA-256 against the manifest. Checkpoint N
-    is exactly N completed sessions after the next-session reference; unavailable
-    checkpoints remain absent rather than estimated.
+    is exactly N completed XNYS exchange sessions after the next-session reference,
+    using `exchange-calendars==4.11.3`. A missing or invalid endpoint fails the
+    audit instead of shifting the holding period. Unmatured checkpoints stay absent.
 
 ## Outputs
 
@@ -162,6 +163,9 @@ one gross dollar at both entry and exit, deducts 3% APR on the frozen short weig
 using elapsed calendar days/365, and compares net return with flat cash and the
 matched sector ETF. The calculation protocol has SHA-256
 `d0790b4716693918c96f57740dbdfb47a31712f3d9abe52a38683e51f19b7e14`.
+Use both adjusted endpoints from the same input vintage for each new comparison.
+An earlier reference row remains immutable even when a later download rebases
+its adjusted price. The ledger keeps the exact prices and hash used for each result.
 
 ## Data and research sources
 
@@ -362,6 +366,15 @@ Five new tests cover session counting, round-trip costs, borrow drag, chain
 idempotency/mutation detection, missing benchmarks, and source-hash verification.
 The full suite contains 55 passing tests.
 
+## Sequential update, 27 December 2026
+
+The unchanged fixed pairs had no new entries through 24 December. Their net
+holdout returns were −0.005% V/MA, flat/inactive KO/PEP, and −2.72% XOM/CVX.
+The SO/XEL extended study appended its 21 December five-session checkpoint:
++0.73% modeled net, compared with +2.47% XLU and 0% flat cash. The primary
+20-session outcome remains pending. Data hashes, assumptions, and test evidence
+are in [the weekly report](RUN_2026-12-27.md).
+
 ## Roadmap
 
 1. Continue both frozen ledgers without treating weekly runs as independent tests.
@@ -371,7 +384,7 @@ The full suite contains 55 passing tests.
    available.
 4. Accumulate enough prospective events before evaluating execution slippage or
    considering any real-money use.
-5. Resolve SO/XEL's 5/20/60-session outcomes mechanically as they mature; never
+5. Resolve SO/XEL's remaining 20-/60-session outcomes mechanically as they mature; never
    revise its direction, benchmark, costs, or primary horizon.
 6. Continue freezing every future discovery qualifier, including failures, and
    evaluate the cohort only after enough independent primary outcomes accumulate.

@@ -22,6 +22,18 @@
 
 # Changelog
 
+## v0.14 · 27 December 2026
+
+- Refreshed the unchanged fixed-pair holdout through 24 December. Four new
+  sessions, no new entries, and all three prospective states flat.
+- Appended SO/XEL's 21 December five-session checkpoint: +0.73% paper net versus
+  +2.47% XLU. The 20- and 60-session checkpoints remain pending.
+- Hardened checkpoint dating against missing bars with a pinned XNYS calendar.
+  Preserve old rows and use a consistent adjusted-price vintage within each return.
+- Replayed the daily scanner audit (227 pairs, 173 tests, no current qualifiers)
+  and reproduced six outputs byte-for-byte in a second 50,000-path run.
+- Left both original portfolio simulation layers unchanged.
+
 ## v0.13 · 20 December 2026
 
 - Extended the unchanged frozen-pair holdout through 18 December. No new
